@@ -177,17 +177,30 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const root = document.documentElement;
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon = document.getElementById('themeIcon');
+
 const sunPath = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
 const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>';
-function applyTheme(theme){
-  if(theme === 'light'){ root.setAttribute('data-theme','light'); themeIcon.innerHTML = sunPath; }
-  else { root.removeAttribute('data-theme'); themeIcon.innerHTML = moonPath; }
+
+function applyTheme(theme) {
+  if (theme === 'light') {
+    root.setAttribute('data-theme', 'light');
+    if (themeIcon) themeIcon.innerHTML = moonPath;
+  } else {
+    root.removeAttribute('data-theme');
+    if (themeIcon) themeIcon.innerHTML = sunPath;
+  }
 }
+
 applyTheme(localStorage.getItem('theme') || 'dark');
-themeToggle.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  applyTheme(next); localStorage.setItem('theme', next);
-});
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    localStorage.setItem('theme', next);
+  });
+}
+
 
 /* ================= MOBILE MENU ================= */
 const menuToggle = document.getElementById('menuToggle');
