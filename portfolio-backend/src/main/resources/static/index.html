@@ -129,7 +129,15 @@
   <div class="admin-modal">
     <h3>Admin Login</h3>
     <p class="small">Enter your admin password to edit this site's content.</p>
-    <div class="field"><input type="password" id="adminPasswordInput" placeholder="Password" autocomplete="off"></div>
+<div class="field password-wrap">
+  <input type="password" id="adminPasswordInput" placeholder="Password" autocomplete="off">
+  <button type="button" class="eye-btn" id="togglePwdEye" aria-label="Show password" title="Show/Hide password">
+    <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+</div>
+
     <div id="adminLoginError"></div>
     <div class="row-btns">
       <button class="btn btn-ghost" id="adminLoginCancel">Cancel</button>
