@@ -227,16 +227,26 @@ body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor inpu
 
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
-  @media (max-width:860px){
+    @media (max-width:860px){
     .about-grid,.contact-grid{grid-template-columns:1fr;}
     .form-row,.admin-2col{grid-template-columns:1fr;}
-    .nav-links{position:fixed;top:70px;right:0;left:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--border);
-      padding:20px 32px;gap:18px;transform:translateY(-120%);opacity:0;transition:all .3s ease;z-index:99;}
-    .nav-links.open{transform:translateY(0);opacity:1;}
-    .menu-toggle{display:flex;}
+    .nav-links{
+      position:fixed; top:0; right:0; bottom:0; left:auto;
+      width:260px; max-width:75vw; height:100vh;
+      flex-direction:column; align-items:flex-start; justify-content:flex-start;
+      background:var(--surface); border-left:1px solid var(--border);
+      box-shadow:-12px 0 35px rgba(0,0,0,0.45);
+      padding:84px 28px 32px; gap:22px;
+      transform:translateX(100%); opacity:1;
+      transition:transform .32s cubic-bezier(.22,1,.36,1); z-index:99;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{font-size:1.08rem; width:100%; padding:6px 0;}
+    .menu-toggle{display:flex; position:relative; z-index:101;}
     #cursorDot,#cursorRing{display:none;}
     body.has-cursor, body.has-cursor a, body.has-cursor button{cursor:auto;}
   }
+  
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
     html{scroll-behavior:auto;}
