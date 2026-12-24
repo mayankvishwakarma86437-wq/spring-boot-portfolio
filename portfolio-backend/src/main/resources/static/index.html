@@ -206,21 +206,16 @@
         </div>
       </div>
 
-      <div class="admin-tab-content" data-tab="settings">
-        <div class="field"><label>Change Admin Password</label><input type="password" id="f_newPassword" placeholder="New password"></div>
-        <div class="row-btns" style="margin-bottom:20px;">
-          <button class="btn btn-ghost btn-sm" id="savePasswordBtn">Update Password</button>
-        </div>
-        <div class="field"><label>Export site data (backup / to send for redeploy)</label>
+            <div class="admin-tab-content" data-tab="settings">
+        <p class="small">Admin password is managed securely via your server environment variables.</p>
+        <div class="field"><label>Export site data (JSON backup)</label>
           <button class="btn btn-ghost btn-sm" id="exportJsonBtn">⬇ Export JSON</button>
         </div>
-        <div class="field"><label>Import site data</label>
-          <input type="file" id="importJsonInput" accept="application/json">
-        </div>
-        <div class="field"><label>Reset everything to the original defaults</label>
+        <div class="field"><label>Reset database content to original defaults</label>
           <button class="btn btn-danger btn-sm" id="resetDataBtn">Reset to Default</button>
         </div>
       </div>
+      
     </div>
     <div class="admin-foot">
       <span class="admin-toast" id="adminToast"></span>

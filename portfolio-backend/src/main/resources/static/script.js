@@ -96,6 +96,21 @@ function renderSite(){
 
   const paras = data.aboutText.split(/\n\s*\n/).filter(Boolean);
   document.getElementById('aboutParas').innerHTML = paras.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+  const journeyCommits = [
+    { hash: 'a1c9f04', msg: 'Full-Stack Portfolio + PostgreSQL', meta: 'Spring Data JPA, server-side auth & Railway deployment', current: true },
+    { hash: '728de99', msg: 'Spring Boot Tic-Tac-Toe + Minimax AI', meta: 'Multi-session ConcurrentHashMap, Docker & Render', current: false },
+    { hash: '3b4e112', msg: 'Java Core, OOP & DSA Foundation', meta: 'Problem-solving, collections & clean code fundamentals', current: false }
+  ];
+  const commitsEl = document.getElementById('commitsList');
+  if (commitsEl) {
+    commitsEl.innerHTML = journeyCommits.map(c => `
+      <div class="commit ${c.current ? 'current' : ''}">
+        <div class="commit-hash">${c.hash}</div>
+        <div class="commit-msg">${escapeHtml(c.msg)}</div>
+        <div class="commit-meta">${escapeHtml(c.meta)}</div>
+      </div>
+    `).join('');
+  }
 
   document.getElementById('skillsGrid').innerHTML = data.skills.map(s => `
     <div class="skill-card reveal tilt">${skillIconSvg}<div class="skill-name">${escapeHtml(s)}</div></div>
