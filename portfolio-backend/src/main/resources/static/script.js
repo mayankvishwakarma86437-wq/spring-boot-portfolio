@@ -192,12 +192,13 @@ function applyTheme(theme) {
 }
 
 applyTheme(localStorage.getItem('theme') || 'dark');
-
+if (themeToggle){
 themeToggle.addEventListener('click', () => {
   const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
   applyTheme(next);
   localStorage.setItem('theme', next);
 });
+}
 
 
 /* ================= MOBILE MENU ================= */
