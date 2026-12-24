@@ -184,22 +184,20 @@ const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>';
 function applyTheme(theme) {
   if (theme === 'light') {
     root.setAttribute('data-theme', 'light');
-    if (themeIcon) themeIcon.innerHTML = moonPath;
+    themeIcon.innerHTML = moonPath; // Light mode mein Moon dikhega (dark karne ke liye)
   } else {
     root.removeAttribute('data-theme');
-    if (themeIcon) themeIcon.innerHTML = sunPath;
+    themeIcon.innerHTML = sunPath;  // Dark mode mein Sun dikhega (bright karne ke liye)
   }
 }
 
 applyTheme(localStorage.getItem('theme') || 'dark');
 
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    localStorage.setItem('theme', next);
-  });
-}
+themeToggle.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  localStorage.setItem('theme', next);
+});
 
 
 /* ================= MOBILE MENU ================= */
