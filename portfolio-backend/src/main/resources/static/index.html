@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayank Vishwakarma — Software Developer</title>
+<meta name="description" content="Mayank Vishwakarma, Software Developer. Building fast, clean, functional software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="scrollBar"></div>
+<div id="cursorRing"></div>
+<div id="cursorDot"></div>
+<canvas id="matrixCanvas"></canvas>
+<div id="secretPill"></div>
+<div id="achievementWrap"></div>
+
+<div class="grid-bg"></div>
+<div class="glow"></div>
+
+<header>
+  <nav>
+    <a href="#" class="logo">Mayank<span class="dot">.</span>dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+        <div class="nav-right">
+      <button class="theme-btn" id="adminGear" aria-label="Admin panel" title="Admin panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+    
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="pill"><span class="blip"></span> <span id="pillText"></span></div>
+    <h1 id="heroTitle"></h1>
+    <p class="sub" id="heroSub"></p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary" id="ctaPrimary"></a>
+      <a href="#contact" class="btn btn-ghost" id="ctaGhost"></a>
+    </div>
+    <div class="social-row" id="socialRow"></div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow reveal">whoami</div>
+    <h2 class="section-title reveal">About Me</h2>
+    <div class="about-grid">
+      <div class="reveal" id="aboutParas"></div>
+      <div class="commits reveal" id="commitsList"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow reveal">stack</div>
+    <h2 class="section-title reveal">Skills & Tools</h2>
+    <p class="section-desc reveal">The languages and tools I use to build and ship.</p>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow reveal">work</div>
+    <h2 class="section-title reveal">Projects</h2>
+    <p class="section-desc reveal">A few things I've built and a few more currently in progress.</p>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </section>
+
+  <section id="contact">
+    <div class="eyebrow reveal">get in touch</div>
+    <h2 class="section-title reveal">Let's build something</h2>
+    <p class="section-desc reveal">Have a project in mind, an opportunity, or just want to say hi? My inbox is open.</p>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg></div>
+          <div><h4>Email</h4><p id="emailText"></p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Location</h4><p id="locationText"></p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><h4>Response Time</h4><p id="responseText"></p></div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-row">
+          <div class="field"><label for="name">Your Name</label><input type="text" id="name" name="name" required></div>
+          <div class="field"><label for="email">Email Address</label><input type="email" id="email" name="email" required></div>
+        </div>
+        <div class="field"><label for="subject">Subject</label><input type="text" id="subject" name="subject" required></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+        <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">Send Message</button>
+        <div class="form-status" id="formStatus"></div>
+        <p class="form-note">Your data is safe — I never share your information with anyone.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> <span id="footerName"></span> — Built with care.</p>
+  <p class="hint">psst — try the konami code ↑↑↓↓←→←→BA</p>
+</footer>
+
+<button id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg></button>
+
+<!-- Admin login -->
+<div class="admin-overlay" id="adminLoginOverlay">
+  <div class="admin-modal">
+    <h3>Admin Login</h3>
+    <p class="small">Enter your admin password to edit this site's content.</p>
+    <div class="field"><input type="password" id="adminPasswordInput" placeholder="Password" autocomplete="off"></div>
+    <div id="adminLoginError"></div>
+    <div class="row-btns">
+      <button class="btn btn-ghost" id="adminLoginCancel">Cancel</button>
+      <button class="btn btn-primary" id="adminLoginSubmit">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin panel -->
+<div class="admin-overlay" id="adminPanelModal">
+  <div class="admin-modal">
+    <div class="admin-head">
+      <h3>Admin Panel</h3>
+      <button class="admin-close" id="adminPanelClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="admin-tabs" id="adminTabs">
+      <button class="admin-tab-btn active" data-tab="general">General</button>
+      <button class="admin-tab-btn" data-tab="about">About</button>
+      <button class="admin-tab-btn" data-tab="skills">Skills</button>
+      <button class="admin-tab-btn" data-tab="projects">Projects</button>
+      <button class="admin-tab-btn" data-tab="contact">Contact</button>
+      <button class="admin-tab-btn" data-tab="theme">Theme</button>
+      <button class="admin-tab-btn" data-tab="settings">Settings</button>
+    </div>
+    <div class="admin-body">
+      <div class="admin-tab-content active" data-tab="general">
+        <div class="field"><label>Full Name</label><input id="f_name"></div>
+        <div class="field"><label>Role / Title</label><input id="f_role"></div>
+        <div class="field"><label>Status Pill Text</label><input id="f_pill" placeholder="Leave blank to use auto time-based greeting"></div>
+        <div class="field"><label>Hero Headline (second line)</label><input id="f_heroLine2"></div>
+        <div class="field"><label>Hero Subtitle</label><textarea id="f_heroSub"></textarea></div>
+        <div class="admin-2col">
+          <div class="field"><label>Primary Button Text</label><input id="f_ctaPrimary"></div>
+          <div class="field"><label>Ghost Button Text</label><input id="f_ctaGhost"></div>
+        </div>
+        <div class="field"><label>GitHub URL</label><input id="f_github"></div>
+        <div class="field"><label>LinkedIn URL</label><input id="f_linkedin"></div>
+        <div class="field"><label>Instagram URL</label><input id="f_instagram"></div>
+      </div>
+
+      <div class="admin-tab-content" data-tab="about">
+        <div class="field">
+          <label>About Paragraphs (separate paragraphs with a blank line)</label>
+          <textarea id="f_about" style="min-height:180px;"></textarea>
+        </div>
+        <p class="small">The "commit" timeline on the About section is generated automatically from your journey — edit it directly in code if you'd like custom entries; ask me and I'll update it for you.</p>
+      </div>
+
+      <div class="admin-tab-content" data-tab="skills">
+        <div id="skillsAdminList"></div>
+        <button class="btn btn-ghost btn-sm" id="addSkillBtn">+ Add Skill</button>
+      </div>
+
+      <div class="admin-tab-content" data-tab="projects">
+        <div id="projectsAdminList"></div>
+        <button class="btn btn-ghost btn-sm" id="addProjectBtn">+ Add Project</button>
+      </div>
+
+      <div class="admin-tab-content" data-tab="contact">
+        <div class="field"><label>Email</label><input id="f_email"></div>
+        <div class="field"><label>Location</label><input id="f_location"></div>
+        <div class="field"><label>Response Time</label><input id="f_response"></div>
+      </div>
+
+      <div class="admin-tab-content" data-tab="theme">
+        <div class="field">
+          <label>Primary Accent Color</label>
+          <div class="color-row"><input type="color" id="f_accent"><span id="f_accentLabel" class="mono"></span></div>
+        </div>
+        <div class="field">
+          <label>Secondary Accent Color</label>
+          <div class="color-row"><input type="color" id="f_accent2"><span id="f_accent2Label" class="mono"></span></div>
+        </div>
+      </div>
+
+      <div class="admin-tab-content" data-tab="settings">
+        <div class="field"><label>Change Admin Password</label><input type="password" id="f_newPassword" placeholder="New password"></div>
+        <div class="row-btns" style="margin-bottom:20px;">
+          <button class="btn btn-ghost btn-sm" id="savePasswordBtn">Update Password</button>
+        </div>
+        <div class="field"><label>Export site data (backup / to send for redeploy)</label>
+          <button class="btn btn-ghost btn-sm" id="exportJsonBtn">⬇ Export JSON</button>
+        </div>
+        <div class="field"><label>Import site data</label>
+          <input type="file" id="importJsonInput" accept="application/json">
+        </div>
+        <div class="field"><label>Reset everything to the original defaults</label>
+          <button class="btn btn-danger btn-sm" id="resetDataBtn">Reset to Default</button>
+        </div>
+      </div>
+    </div>
+    <div class="admin-foot">
+      <span class="admin-toast" id="adminToast"></span>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" id="adminLogoutBtn">Log Out</button>
+      <button class="btn btn-primary btn-sm" id="adminSaveBtn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
