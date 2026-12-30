@@ -46,7 +46,7 @@ body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor inpu
     mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);}
   .glow{position:fixed;top:-200px;right:-200px;width:600px;height:600px;z-index:-1;
     background:radial-gradient(circle, rgba(var(--accent-rgb),.25), transparent 70%);filter:blur(10px);pointer-events:none;}
-   .scenery-bg{
+    .scenery-bg{
     position:fixed; inset:0; z-index:0;
     background-image:url('aurora-dark.jpg');
     background-size:cover; background-position:center;
@@ -56,11 +56,14 @@ body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor inpu
   }
   [data-theme="light"] .scenery-bg{
     background-image:url('nacreous-light.jpg');
-    background-size:108%;
+    background-size:cover;
     background-position:top left;
-    opacity:0.28; filter:blur(1px);
+    transform:scale(1.06);
+    transform-origin:top left;
+    opacity:0.32; filter:blur(1px);
   }
   main, footer{position:relative; z-index:1;}
+  
  
 
   header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);

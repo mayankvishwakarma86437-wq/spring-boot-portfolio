@@ -128,15 +128,16 @@ function renderSite(){
   `).join('');
   const certsGrid = document.getElementById('certificatesGrid');
   if (certsGrid) {
-    certsGrid.innerHTML = (data.certificates || []).map(c => {
+    certsGrid.innerHTML = (data.certificates || []).map((c, idx) => {
       let previewHtml = '';
       if (c.fileData && c.fileType === 'pdf') {
         previewHtml = `<div class="cert-pdf-badge">📄 PDF Certificate</div>`;
       } else if (c.fileData) {
         previewHtml = `<img class="cert-preview" src="${c.fileData}" alt="${escapeHtml(c.title)}">`;
       }
-      const actionUrl = c.fileData || c.verifyUrl || '#';
-      const actionText = c.fileData ? 'View Certificate' : (c.verifyUrl ? 'Verify Credential' : 'Issued ' + escapeHtml(c.date || ''));
+      const hasFile = Boolean(c.fileData);
+      const hasLink = Boolean(c.verifyUrl);
+      const actionText = hasFile ? 'View Certificate' : 'Verify Credential';
       return `
         <div class="project-card reveal tilt">
           ${previewHtml}
@@ -145,11 +146,28 @@ function renderSite(){
             <span class="status-tag live">${escapeHtml(c.date || 'Verified')}</span>
           </div>
           <p>Issued by <strong>${escapeHtml(c.issuer)}</strong></p>
-          ${(c.fileData || c.verifyUrl) ? `<a class="project-link" href="${actionUrl}" target="_blank" rel="noopener">${actionText} ${linkArrowSvg}</a>` : ''}
+          ${hasFile ? `<a class="project-link view-cert-btn" href="#" data-idx="${idx}">${actionText} ${linkArrowSvg}</a>` :
+            (hasLink ? `<a class="project-link" href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener">${actionText} ${linkArrowSvg}</a>` : '')}
         </div>
       `;
     }).join('');
+
+    certsGrid.querySelectorAll('.view-cert-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const cert = (data.certificates || [])[+btn.dataset.idx];
+        if (!cert || !cert.fileData) return;
+        const parts = cert.fileData.split(',');
+        const mime = parts[0].match(/:(.*?);/)[1];
+        const bin = atob(parts[1]);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        const blobUrl = URL.createObjectURL(new Blob([arr], { type: mime }));
+        window.open(blobUrl, '_blank', 'noopener');
+      });
+    });
   }
+
 
   document.getElementById('projectsGrid').innerHTML = data.projects.map(p => `
     <div class="project-card ${p.status !== 'live' ? 'placeholder' : ''} reveal tilt">
