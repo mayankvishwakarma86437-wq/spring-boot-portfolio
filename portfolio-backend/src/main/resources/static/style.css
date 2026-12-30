@@ -46,6 +46,20 @@ body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor inpu
     mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);}
   .glow{position:fixed;top:-200px;right:-200px;width:600px;height:600px;z-index:-1;
     background:radial-gradient(circle, rgba(var(--accent-rgb),.25), transparent 70%);filter:blur(10px);pointer-events:none;}
+  .scenery-bg{
+    position:fixed; inset:0; z-index:-3;
+    background-image:url('aurora-dark.jpg');
+    background-size:cover; background-position:center;
+    opacity:0.25; filter:blur(1px);
+    transition:background-image .5s ease, opacity .5s ease;
+    pointer-events:none;
+  }
+  [data-theme="light"] .scenery-bg{
+    background-image:url('nacreous-light.jpg');
+    background-size:100% 210%;
+    background-position:top center;
+    opacity:0.22; filter:blur(2px);
+  }
 
   header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);
     background:color-mix(in srgb, var(--bg) 75%, transparent);border-bottom:1px solid var(--border);}
@@ -231,6 +245,8 @@ body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor inpu
   .color-row input[type=color]{width:44px;height:38px;padding:2px;cursor:pointer;}
 
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .cert-preview{width:100%;height:170px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:14px;background:var(--surface-2);}
+  .cert-pdf-badge{width:100%;height:170px;border-radius:var(--radius-sm);border:1px dashed var(--border);margin-bottom:14px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.82rem;}
 
     @media (max-width:860px){
     .about-grid,.contact-grid{grid-template-columns:1fr;}

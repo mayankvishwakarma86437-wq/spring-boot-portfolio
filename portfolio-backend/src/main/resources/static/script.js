@@ -11,7 +11,18 @@ const DEFAULT_DATA = {
   instagram: "https://www.instagram.com/_mayank_vishwa_?fqnt=MXZ6ZmR0eW1wYnY3Yg==",
   aboutText: "I'm a second-year B.Tech Computer Science student passionate about backend engineering and problem-solving. I focus on building a solid foundation in Core Java, OOP, DSA, and the Spring ecosystem.\n\nAlongside writing code, I actively work on communication and presentation skills so I can explain technical ideas clearly and collaborate effectively.",
   skills: ["Java", "DSA", "OOP", "Python", "C", "communication",],
-  projects: [
+  certificates: [
+    {
+      title: "Python Programming Certification",
+      issuer: "NPTEL / IIT Madras",
+      date: "2026",
+      fileData: "",
+      fileType: "",
+      verifyUrl: ""
+    }
+  ],
+
+   projects: [
     {
       name: "Tic-Tac-Toe Web App (Spring Boot)",
       status: "live",
@@ -115,6 +126,30 @@ function renderSite(){
   document.getElementById('skillsGrid').innerHTML = data.skills.map(s => `
     <div class="skill-card reveal tilt">${skillIconSvg}<div class="skill-name">${escapeHtml(s)}</div></div>
   `).join('');
+  const certsGrid = document.getElementById('certificatesGrid');
+  if (certsGrid) {
+    certsGrid.innerHTML = (data.certificates || []).map(c => {
+      let previewHtml = '';
+      if (c.fileData && c.fileType === 'pdf') {
+        previewHtml = `<div class="cert-pdf-badge">📄 PDF Certificate</div>`;
+      } else if (c.fileData) {
+        previewHtml = `<img class="cert-preview" src="${c.fileData}" alt="${escapeHtml(c.title)}">`;
+      }
+      const actionUrl = c.fileData || c.verifyUrl || '#';
+      const actionText = c.fileData ? 'View Certificate' : (c.verifyUrl ? 'Verify Credential' : 'Issued ' + escapeHtml(c.date || ''));
+      return `
+        <div class="project-card reveal tilt">
+          ${previewHtml}
+          <div class="project-top">
+            <h3>${escapeHtml(c.title)}</h3>
+            <span class="status-tag live">${escapeHtml(c.date || 'Verified')}</span>
+          </div>
+          <p>Issued by <strong>${escapeHtml(c.issuer)}</strong></p>
+          ${(c.fileData || c.verifyUrl) ? `<a class="project-link" href="${actionUrl}" target="_blank" rel="noopener">${actionText} ${linkArrowSvg}</a>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
 
   document.getElementById('projectsGrid').innerHTML = data.projects.map(p => `
     <div class="project-card ${p.status !== 'live' ? 'placeholder' : ''} reveal tilt">
@@ -466,6 +501,7 @@ function populateAdminForm() {
   document.getElementById('f_accent2').oninput = () => document.getElementById('f_accent2Label').textContent = document.getElementById('f_accent2').value;
   renderSkillsAdmin();
   renderProjectsAdmin();
+  renderCertsAdmin();
 }
 
 function renderSkillsAdmin() {
@@ -506,6 +542,52 @@ document.getElementById('addProjectBtn').addEventListener('click', () => {
   data.projects.push({ name: 'New Project', status: 'progress', desc: 'Description here.', tech: 'TBD', linkText: 'Learn more', linkUrl: '#contact' });
   renderProjectsAdmin();
 });
+function renderCertsAdmin() {
+  const wrap = document.getElementById('certsAdminList');
+  if (!wrap) return;
+  data.certificates = data.certificates || [];
+  wrap.innerHTML = data.certificates.map((c, i) => `
+    <div class="admin-item-block">
+      <button class="remove-btn" data-idx="${i}">Remove</button>
+      <div class="field"><label>Certificate Title</label><input class="cert-title" data-idx="${i}" value="${escapeHtml(c.title)}"></div>
+      <div class="admin-2col">
+        <div class="field"><label>Issuer (e.g. NPTEL, IBM, HackerRank)</label><input class="cert-issuer" data-idx="${i}" value="${escapeHtml(c.issuer)}"></div>
+        <div class="field"><label>Year / Date</label><input class="cert-date" data-idx="${i}" value="${escapeHtml(c.date)}"></div>
+      </div>
+      <div class="field"><label>Upload Image or PDF (Max ~2MB recommended)</label>
+        <input type="file" class="cert-file" data-idx="${i}" accept="image/*,application/pdf">
+      </div>
+      <div class="field"><label>Or External Verification Link (Optional)</label><input class="cert-url" data-idx="${i}" value="${escapeHtml(c.verifyUrl || '')}"></div>
+    </div>
+  `).join('');
+
+  wrap.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => {
+    data.certificates.splice(+b.dataset.idx, 1); renderCertsAdmin();
+  }));
+
+  wrap.querySelectorAll('.cert-file').forEach(inp => inp.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const idx = +inp.dataset.idx;
+    const reader = new FileReader();
+    reader.onload = () => {
+      data.certificates[idx].fileData = reader.result;
+      data.certificates[idx].fileType = file.type === 'application/pdf' ? 'pdf' : 'image';
+      showAdminToast('File attached ✓ — click Save Changes!');
+    };
+    reader.readAsDataURL(file);
+  }));
+}
+
+const addCertBtn = document.getElementById('addCertBtn');
+if (addCertBtn) {
+  addCertBtn.addEventListener('click', () => {
+    data.certificates = data.certificates || [];
+    data.certificates.push({ title: 'New Certificate', issuer: 'Organization', date: '2026', fileData: '', fileType: '', verifyUrl: '' });
+    renderCertsAdmin();
+  });
+}
+
 
 function collectAdminForm() {
   data.name = document.getElementById('f_name').value.trim() || data.name;
@@ -524,6 +606,11 @@ function collectAdminForm() {
   data.responseTime = document.getElementById('f_response').value;
   data.accent = document.getElementById('f_accent').value;
   data.accent2 = document.getElementById('f_accent2').value;
+  
+  document.querySelectorAll('.cert-title').forEach(inp => { data.certificates[+inp.dataset.idx].title = inp.value; });
+  document.querySelectorAll('.cert-issuer').forEach(inp => { data.certificates[+inp.dataset.idx].issuer = inp.value; });
+  document.querySelectorAll('.cert-date').forEach(inp => { data.certificates[+inp.dataset.idx].date = inp.value; });
+  document.querySelectorAll('.cert-url').forEach(inp => { data.certificates[+inp.dataset.idx].verifyUrl = inp.value; });
 
   document.querySelectorAll('.skill-input').forEach(inp => { data.skills[+inp.dataset.idx] = inp.value; });
   document.querySelectorAll('.proj-name').forEach(inp => { data.projects[+inp.dataset.idx].name = inp.value; });
