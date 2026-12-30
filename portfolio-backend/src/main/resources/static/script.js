@@ -500,8 +500,9 @@ function populateAdminForm() {
   document.getElementById('f_accent').oninput = () => document.getElementById('f_accentLabel').textContent = document.getElementById('f_accent').value;
   document.getElementById('f_accent2').oninput = () => document.getElementById('f_accent2Label').textContent = document.getElementById('f_accent2').value;
   renderSkillsAdmin();
-  renderProjectsAdmin();
   renderCertsAdmin();
+  renderProjectsAdmin();
+  
 }
 
 function renderSkillsAdmin() {
@@ -515,6 +516,52 @@ function renderSkillsAdmin() {
   wrap.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => { data.skills.splice(+b.dataset.idx, 1); renderSkillsAdmin(); }));
 }
 document.getElementById('addSkillBtn').addEventListener('click', () => { data.skills.push('New Skill'); renderSkillsAdmin(); });
+function renderCertsAdmin() {
+  const wrap = document.getElementById('certsAdminList');
+  if (!wrap) return;
+  data.certificates = data.certificates || [];
+  wrap.innerHTML = data.certificates.map((c, i) => `
+    <div class="admin-item-block">
+      <button type="button" class="remove-btn" data-idx="${i}">Remove</button>
+      <div class="field"><label>Certificate Title</label><input class="cert-title" data-idx="${i}" value="${escapeHtml(c.title)}"></div>
+      <div class="admin-2col">
+        <div class="field"><label>Issuer (e.g. NPTEL, HackerRank)</label><input class="cert-issuer" data-idx="${i}" value="${escapeHtml(c.issuer)}"></div>
+        <div class="field"><label>Year / Date</label><input class="cert-date" data-idx="${i}" value="${escapeHtml(c.date)}"></div>
+      </div>
+      <div class="field"><label>Upload Image or PDF (Max ~2MB)</label>
+        <input type="file" class="cert-file" data-idx="${i}" accept="image/*,application/pdf">
+      </div>
+      <div class="field"><label>Or External Verification Link (Optional)</label><input class="cert-url" data-idx="${i}" value="${escapeHtml(c.verifyUrl || '')}"></div>
+    </div>
+  `).join('');
+
+  wrap.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => {
+    data.certificates.splice(+b.dataset.idx, 1);
+    renderCertsAdmin();
+  }));
+
+  wrap.querySelectorAll('.cert-file').forEach(inp => inp.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const idx = +inp.dataset.idx;
+    const reader = new FileReader();
+    reader.onload = () => {
+      data.certificates[idx].fileData = reader.result;
+      data.certificates[idx].fileType = file.type === 'application/pdf' ? 'pdf' : 'image';
+      showAdminToast('File attached ✓ — click Save Changes!');
+    };
+    reader.readAsDataURL(file);
+  }));
+}
+
+const addCertBtn = document.getElementById('addCertBtn');
+if (addCertBtn) {
+  addCertBtn.addEventListener('click', () => {
+    data.certificates = data.certificates || [];
+    data.certificates.push({ title: 'New Certificate', issuer: 'Organization', date: '2026', fileData: '', fileType: '', verifyUrl: '' });
+    renderCertsAdmin();
+  });
+}
 
 function renderProjectsAdmin() {
   const wrap = document.getElementById('projectsAdminList');
@@ -542,51 +589,8 @@ document.getElementById('addProjectBtn').addEventListener('click', () => {
   data.projects.push({ name: 'New Project', status: 'progress', desc: 'Description here.', tech: 'TBD', linkText: 'Learn more', linkUrl: '#contact' });
   renderProjectsAdmin();
 });
-function renderCertsAdmin() {
-  const wrap = document.getElementById('certsAdminList');
-  if (!wrap) return;
-  data.certificates = data.certificates || [];
-  wrap.innerHTML = data.certificates.map((c, i) => `
-    <div class="admin-item-block">
-      <button class="remove-btn" data-idx="${i}">Remove</button>
-      <div class="field"><label>Certificate Title</label><input class="cert-title" data-idx="${i}" value="${escapeHtml(c.title)}"></div>
-      <div class="admin-2col">
-        <div class="field"><label>Issuer (e.g. NPTEL, IBM, HackerRank)</label><input class="cert-issuer" data-idx="${i}" value="${escapeHtml(c.issuer)}"></div>
-        <div class="field"><label>Year / Date</label><input class="cert-date" data-idx="${i}" value="${escapeHtml(c.date)}"></div>
-      </div>
-      <div class="field"><label>Upload Image or PDF (Max ~2MB recommended)</label>
-        <input type="file" class="cert-file" data-idx="${i}" accept="image/*,application/pdf">
-      </div>
-      <div class="field"><label>Or External Verification Link (Optional)</label><input class="cert-url" data-idx="${i}" value="${escapeHtml(c.verifyUrl || '')}"></div>
-    </div>
-  `).join('');
 
-  wrap.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => {
-    data.certificates.splice(+b.dataset.idx, 1); renderCertsAdmin();
-  }));
 
-  wrap.querySelectorAll('.cert-file').forEach(inp => inp.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const idx = +inp.dataset.idx;
-    const reader = new FileReader();
-    reader.onload = () => {
-      data.certificates[idx].fileData = reader.result;
-      data.certificates[idx].fileType = file.type === 'application/pdf' ? 'pdf' : 'image';
-      showAdminToast('File attached ✓ — click Save Changes!');
-    };
-    reader.readAsDataURL(file);
-  }));
-}
-
-const addCertBtn = document.getElementById('addCertBtn');
-if (addCertBtn) {
-  addCertBtn.addEventListener('click', () => {
-    data.certificates = data.certificates || [];
-    data.certificates.push({ title: 'New Certificate', issuer: 'Organization', date: '2026', fileData: '', fileType: '', verifyUrl: '' });
-    renderCertsAdmin();
-  });
-}
 
 
 function collectAdminForm() {
