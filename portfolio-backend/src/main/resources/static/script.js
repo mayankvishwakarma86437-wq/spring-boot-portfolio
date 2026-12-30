@@ -354,6 +354,7 @@ function showSecretPill(msg){
 const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
 let konamiPos = 0;
 window.addEventListener('keydown', e => {
+	if (!e.key) return;
   const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if(key === konami[konamiPos]){
     konamiPos++;
@@ -528,7 +529,7 @@ function renderCertsAdmin() {
         <div class="field"><label>Issuer (e.g. NPTEL, HackerRank)</label><input class="cert-issuer" data-idx="${i}" value="${escapeHtml(c.issuer)}"></div>
         <div class="field"><label>Year / Date</label><input class="cert-date" data-idx="${i}" value="${escapeHtml(c.date)}"></div>
       </div>
-      <div class="field"><label>Upload Image or PDF (Max ~2MB)</label>
+      <div class="field"><label>Upload Image or PDF ${c.fileData ? '(File attached ✓)' : ''}</label>
         <input type="file" class="cert-file" data-idx="${i}" accept="image/*,application/pdf">
       </div>
       <div class="field"><label>Or External Verification Link (Optional)</label><input class="cert-url" data-idx="${i}" value="${escapeHtml(c.verifyUrl || '')}"></div>
@@ -536,6 +537,7 @@ function renderCertsAdmin() {
   `).join('');
 
   wrap.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => {
+    collectAdminForm();
     data.certificates.splice(+b.dataset.idx, 1);
     renderCertsAdmin();
   }));
@@ -544,19 +546,46 @@ function renderCertsAdmin() {
     const file = e.target.files[0];
     if (!file) return;
     const idx = +inp.dataset.idx;
-    const reader = new FileReader();
-    reader.onload = () => {
-      data.certificates[idx].fileData = reader.result;
-      data.certificates[idx].fileType = file.type === 'application/pdf' ? 'pdf' : 'image';
-      showAdminToast('File attached ✓ — click Save Changes!');
-    };
-    reader.readAsDataURL(file);
+
+    if (file.type === 'application/pdf') {
+      if (file.size > 4 * 1024 * 1024) {
+        alert('Please upload a PDF smaller than 4 MB.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        data.certificates[idx].fileData = reader.result;
+        data.certificates[idx].fileType = 'pdf';
+        showAdminToast('PDF attached ✓ — click Save Changes!');
+      };
+      reader.readAsDataURL(file);
+    } else {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1200;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          data.certificates[idx].fileData = canvas.toDataURL('image/jpeg', 0.82);
+          data.certificates[idx].fileType = 'image';
+          showAdminToast('Image compressed & attached ✓ — click Save Changes!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
   }));
 }
 
 const addCertBtn = document.getElementById('addCertBtn');
 if (addCertBtn) {
   addCertBtn.addEventListener('click', () => {
+    collectAdminForm();
     data.certificates = data.certificates || [];
     data.certificates.push({ title: 'New Certificate', issuer: 'Organization', date: '2026', fileData: '', fileType: '', verifyUrl: '' });
     renderCertsAdmin();
