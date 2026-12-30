@@ -55,7 +55,7 @@ body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor inpu
     pointer-events:none;
   }
   [data-theme="light"] .scenery-bg{
-    background-image:url('nacreous-light.jpg');
+    background-image:url('light-theme.jpg');
     background-size:cover;
     background-position:top left;
     transform:scale(1.06);
